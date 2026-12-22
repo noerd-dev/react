@@ -1,0 +1,69 @@
+{
+    "description": "The two answers of a call on every backend: what a write answers a frame or a JSON client, and why a call was refused.",
+    "frameAnswer": {
+        "description": "A write from a frame (X-Noerd-Frame) or a JSON client answers 200 with this body; a full page gets the flash flashed and follows the redirect, or goes back.",
+        "required": ["flash", "redirect", "close"],
+        "optional": ["data"],
+        "fields": {
+            "flash": "null, or what to tell the person: message (string or null) and downloads (links to the files the write made)",
+            "redirect": "where the page goes on to, a relative address; null stays and reads again",
+            "close": "whether the frame is done and closes",
+            "data": "what a step or a tool of a custom page answered a machine client"
+        },
+        "examples": [
+            {
+                "name": "a saved record leads to its form",
+                "body": {"flash": {"message": "Saved"}, "redirect": "/spec-tasks/4/edit", "close": false}
+            },
+            {
+                "name": "a dialog is done",
+                "body": {"flash": {"message": "The tasks were finished."}, "redirect": null, "close": true}
+            },
+            {
+                "name": "a tool of a custom page goes on to a page",
+                "body": {"flash": null, "redirect": "/spec-tasks/1/edit", "close": false, "data": {"id": 1}}
+            },
+            {
+                "name": "a write made a file",
+                "body": {"flash": {"message": "Exported", "downloads": ["/noerd/downloads/abc"]}, "redirect": null, "close": false, "data": {"file": {"url": "/noerd/downloads/abc"}}}
+            }
+        ]
+    },
+    "refusal": {
+        "description": "A refused call answers its status with this body on the screen (frame and JSON) and over REST; MCP answers its text as an error (the field errors as `field: message`, else the message); a full page gets the message flashed as `error`.",
+        "required": ["message", "conflict"],
+        "optional": ["errors"],
+        "fields": {
+            "message": "why, for the person",
+            "conflict": "true for a record somebody else changed meanwhile (409)",
+            "errors": "the validation messages by field"
+        },
+        "examples": [
+            {
+                "name": "the domain refuses",
+                "status": 422,
+                "body": {"message": "The task is done already.", "conflict": false}
+            },
+            {
+                "name": "a value breaks a rule",
+                "status": 422,
+                "body": {"message": "The title field is required.", "conflict": false, "errors": {"title": ["The title field is required."]}}
+            },
+            {
+                "name": "a record somebody else changed",
+                "status": 409,
+                "body": {"message": "The record was changed in the meantime. Load it again and repeat your change.", "conflict": true}
+            },
+            {
+                "name": "a missing permission",
+                "status": 403,
+                "body": {"message": "This action is unauthorized.", "conflict": false}
+            },
+            {
+                "name": "a record that does not exist",
+                "status": 404,
+                "body": {"message": "The spec task does not exist.", "conflict": false}
+            }
+        ]
+    }
+}

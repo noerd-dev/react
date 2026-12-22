@@ -1,0 +1,410 @@
+{
+    "component": "noerd/SetupLanguagesList",
+    "url": "/noerd/setup/languages",
+    "props": {
+        "errors": {},
+        "app": {
+            "name": "Laravel",
+            "locale": "en",
+            "branding": {
+                "logo": null,
+                "authBackgroundImage": null,
+                "authBackgroundVideo": null,
+                "authBackgroundVideoType": null
+            },
+            "shortcuts": {
+                "search_focus": {
+                    "shortcut": "s",
+                    "badge": "s"
+                },
+                "new_entry": {
+                    "shortcut": "n",
+                    "badge": "n"
+                },
+                "save": {
+                    "shortcut": "ctrl+enter",
+                    "badge": "Ctrl+↵"
+                },
+                "delete": {
+                    "shortcut": "ctrl+backspace",
+                    "badge": "Ctrl+⌫"
+                }
+            },
+            "theme": {
+                "name": "default",
+                "gridClasses": "pt-4 gap-6",
+                "buttonClasses": null
+            },
+            "currency": {
+                "code": "EUR",
+                "symbol": "€",
+                "decimal_separator": ".",
+                "thousands_separator": ",",
+                "symbol_position": "before"
+            }
+        },
+        "auth": {
+            "user": {
+                "id": 1,
+                "name": "Ada Admin",
+                "email": "ada@example.com",
+                "initials": "AA",
+                "isAdmin": true
+            }
+        },
+        "tenant": {
+            "id": 1,
+            "name": "Contract Tenant"
+        },
+        "shell": {
+            "showSidebar": true,
+            "appBarEnabled": true,
+            "showAppbar": true,
+            "navigationWidth": "17.5rem",
+            "appsWidth": "5rem",
+            "homeApp": "noerd-apps",
+            "selectedApp": "SETUP",
+            "apps": [],
+            "navigation": {
+                "blocks": [
+                    {
+                        "key": "0",
+                        "title": "Administration",
+                        "rawTitle": "Administration",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "noerd.tenants.index",
+                                "title": "Tenants",
+                                "icon": "building",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenants",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.tenant-apps",
+                                "title": "Apps",
+                                "icon": "layout-grid",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenant-apps",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.users.index",
+                                "title": "Users",
+                                "icon": "users",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/users",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.languages.index",
+                                "title": "Languages",
+                                "icon": "languages",
+                                "external": false,
+                                "isActive": true,
+                                "link": {
+                                    "url": "/noerd/setup/languages",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.system-settings",
+                                "title": "System Settings",
+                                "icon": "settings",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/system-settings",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    },
+                    {
+                        "key": "1",
+                        "title": "Data Management",
+                        "rawTitle": "Data Management",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "/noerd/setup/collections?collection=countries",
+                                "title": "Countries",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=countries",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "/noerd/setup/collections?collection=zz-places",
+                                "title": "Zz Places",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=zz-places",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    }
+                ],
+                "openSubmenu": null
+            },
+            "user": {
+                "initials": "AA",
+                "isAdmin": true,
+                "profileUrl": "/noerd/profile",
+                "setupUrl": "/noerd/setup"
+            },
+            "tenants": null,
+            "quickMenu": [],
+            "topBar": [],
+            "banners": {
+                "environment": null,
+                "impersonation": null
+            },
+            "urls": {
+                "home": "/noerd/apps",
+                "logout": "/noerd/logout",
+                "state": "/noerd/shell/state",
+                "tenant": "/noerd/tenant"
+            }
+        },
+        "translations": {
+            "Save": "Save"
+        },
+        "screen": "list",
+        "list": {
+            "listId": "noerd_language",
+            "modalPosition": "center",
+            "objectAccessDenied": false,
+            "select": false,
+            "title": "Zz Languages",
+            "description": null,
+            "sortField": "sort_order",
+            "sortAsc": true,
+            "search": "",
+            "columns": [
+                {
+                    "field": "code",
+                    "label": "Zz Code",
+                    "type": "text",
+                    "align": "left",
+                    "widthPercent": 33.33,
+                    "sortable": true,
+                    "translatable": false,
+                    "filter": {
+                        "kind": "text",
+                        "value": "",
+                        "active": false,
+                        "emptiness": null,
+                        "error": null,
+                        "options": [],
+                        "placeholder": "e.g. =value or text"
+                    },
+                    "edit": null
+                },
+                {
+                    "field": "name",
+                    "label": "Zz Name",
+                    "type": "text",
+                    "align": "left",
+                    "widthPercent": 33.33,
+                    "sortable": true,
+                    "translatable": false,
+                    "filter": {
+                        "kind": "text",
+                        "value": "",
+                        "active": false,
+                        "emptiness": null,
+                        "error": null,
+                        "options": [],
+                        "placeholder": "e.g. =value or text"
+                    },
+                    "edit": null
+                },
+                {
+                    "field": "is_active",
+                    "label": "Zz Active",
+                    "type": "bool",
+                    "align": "left",
+                    "widthPercent": 33.33,
+                    "sortable": true,
+                    "translatable": false,
+                    "filter": {
+                        "kind": "bool",
+                        "value": "",
+                        "active": false,
+                        "emptiness": null,
+                        "error": null,
+                        "options": [],
+                        "placeholder": "e.g. =value or text"
+                    },
+                    "edit": null
+                }
+            ],
+            "rows": [
+                {
+                    "key": "1",
+                    "position": 0,
+                    "id": "1",
+                    "link": {
+                        "url": "/noerd/setup/languages/1/edit",
+                        "modal": true
+                    },
+                    "values": null,
+                    "title": null,
+                    "group": null,
+                    "updateUrl": null,
+                    "version": null,
+                    "cells": [
+                        {
+                            "kind": "text",
+                            "text": "en"
+                        },
+                        {
+                            "kind": "text",
+                            "text": "English"
+                        },
+                        {
+                            "kind": "bool",
+                            "truthy": true
+                        }
+                    ]
+                },
+                {
+                    "key": "2",
+                    "position": 1,
+                    "id": "2",
+                    "link": {
+                        "url": "/noerd/setup/languages/2/edit",
+                        "modal": true
+                    },
+                    "values": null,
+                    "title": null,
+                    "group": null,
+                    "updateUrl": null,
+                    "version": null,
+                    "cells": [
+                        {
+                            "kind": "text",
+                            "text": "fr"
+                        },
+                        {
+                            "kind": "text",
+                            "text": "French"
+                        },
+                        {
+                            "kind": "bool",
+                            "truthy": true
+                        }
+                    ]
+                }
+            ],
+            "groups": [],
+            "reorderUrl": null,
+            "multiSelect": false,
+            "returnsSelection": false,
+            "showLineNumbers": false,
+            "displayMode": "table",
+            "gridColumns": 4,
+            "poll": null,
+            "bulkActions": [],
+            "pagination": {
+                "currentPage": 1,
+                "perPage": 50,
+                "total": 2,
+                "from": 1,
+                "to": 2,
+                "onFirstPage": true,
+                "hasMorePages": false,
+                "summary": "1-2 of 2",
+                "perPageOptions": [
+                    10,
+                    25,
+                    50,
+                    100,
+                    200
+                ]
+            },
+            "summary": null,
+            "header": {
+                "totalFormatted": "2",
+                "views": [],
+                "search": {
+                    "shortcut": "s",
+                    "badge": "s"
+                },
+                "secondary": [],
+                "primary": [
+                    {
+                        "index": 0,
+                        "label": "Zz New",
+                        "icon": null,
+                        "link": {
+                            "url": "/noerd/setup/languages/create",
+                            "modal": true,
+                            "newTab": false
+                        },
+                        "url": null,
+                        "confirm": null,
+                        "destructive": false,
+                        "secondary": false,
+                        "shortcut": {
+                            "shortcut": "n",
+                            "badge": "n"
+                        }
+                    }
+                ],
+                "filters": [],
+                "chips": [],
+                "hasClearAll": false,
+                "hasFilters": false,
+                "hasFilterRow": true,
+                "tools": []
+            }
+        }
+    }
+}

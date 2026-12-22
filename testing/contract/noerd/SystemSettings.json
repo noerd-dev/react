@@ -1,0 +1,489 @@
+{
+    "component": "noerd/SystemSettings",
+    "url": "/noerd/setup/system-settings",
+    "props": {
+        "errors": {},
+        "app": {
+            "name": "Laravel",
+            "locale": "en",
+            "branding": {
+                "logo": null,
+                "authBackgroundImage": null,
+                "authBackgroundVideo": null,
+                "authBackgroundVideoType": null
+            },
+            "shortcuts": {
+                "search_focus": {
+                    "shortcut": "s",
+                    "badge": "s"
+                },
+                "new_entry": {
+                    "shortcut": "n",
+                    "badge": "n"
+                },
+                "save": {
+                    "shortcut": "ctrl+enter",
+                    "badge": "Ctrl+↵"
+                },
+                "delete": {
+                    "shortcut": "ctrl+backspace",
+                    "badge": "Ctrl+⌫"
+                }
+            },
+            "theme": {
+                "name": "default",
+                "gridClasses": "pt-4 gap-6",
+                "buttonClasses": null
+            },
+            "currency": {
+                "code": "EUR",
+                "symbol": "€",
+                "decimal_separator": ".",
+                "thousands_separator": ",",
+                "symbol_position": "before"
+            }
+        },
+        "auth": {
+            "user": {
+                "id": 1,
+                "name": "Ada Admin",
+                "email": "ada@example.com",
+                "initials": "AA",
+                "isAdmin": true
+            }
+        },
+        "tenant": {
+            "id": 1,
+            "name": "Contract Tenant"
+        },
+        "shell": {
+            "showSidebar": true,
+            "appBarEnabled": true,
+            "showAppbar": true,
+            "navigationWidth": "17.5rem",
+            "appsWidth": "5rem",
+            "homeApp": "noerd-apps",
+            "selectedApp": "SETUP",
+            "apps": [],
+            "navigation": {
+                "blocks": [
+                    {
+                        "key": "0",
+                        "title": "Administration",
+                        "rawTitle": "Administration",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "noerd.tenants.index",
+                                "title": "Tenants",
+                                "icon": "building",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenants",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.tenant-apps",
+                                "title": "Apps",
+                                "icon": "layout-grid",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenant-apps",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.users.index",
+                                "title": "Users",
+                                "icon": "users",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/users",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.languages.index",
+                                "title": "Languages",
+                                "icon": "languages",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/languages",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.system-settings",
+                                "title": "System Settings",
+                                "icon": "settings",
+                                "external": false,
+                                "isActive": true,
+                                "link": {
+                                    "url": "/noerd/setup/system-settings",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    },
+                    {
+                        "key": "1",
+                        "title": "Data Management",
+                        "rawTitle": "Data Management",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "/noerd/setup/collections?collection=countries",
+                                "title": "Countries",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=countries",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "/noerd/setup/collections?collection=zz-places",
+                                "title": "Zz Places",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=zz-places",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    }
+                ],
+                "openSubmenu": null
+            },
+            "user": {
+                "initials": "AA",
+                "isAdmin": true,
+                "profileUrl": "/noerd/profile",
+                "setupUrl": "/noerd/setup"
+            },
+            "tenants": null,
+            "quickMenu": [],
+            "topBar": [],
+            "banners": {
+                "environment": null,
+                "impersonation": null
+            },
+            "urls": {
+                "home": "/noerd/apps",
+                "logout": "/noerd/logout",
+                "state": "/noerd/shell/state",
+                "tenant": "/noerd/tenant"
+            }
+        },
+        "translations": {
+            "Save": "Save"
+        },
+        "screen": "settings",
+        "detail": {
+            "page": {
+                "id": "noerd-system-settings",
+                "modelId": null,
+                "canSave": true,
+                "canDelete": false,
+                "modalPosition": "center",
+                "saveLabel": null,
+                "saveLabels": null,
+                "saveConfirm": null,
+                "deleteLabel": null,
+                "deleteMessage": "",
+                "shortcuts": {
+                    "save": "ctrl+enter"
+                },
+                "theme": "settings",
+                "modalTitle": "Zz Settings",
+                "description": null,
+                "actions": []
+            },
+            "form": {
+                "tabs": [],
+                "panels": [
+                    {
+                        "number": 1,
+                        "show": null,
+                        "block": {
+                            "title": null,
+                            "description": null,
+                            "theme": "settings",
+                            "cols": "12",
+                            "fields": [
+                                {
+                                    "kind": "field",
+                                    "key": "currency-0",
+                                    "type": "select",
+                                    "name": "currency",
+                                    "theme": "settings",
+                                    "span": "full",
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input-select",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "currency",
+                                        "label": "Zz Currency",
+                                        "type": "select",
+                                        "required": true,
+                                        "name": "currency",
+                                        "options": [
+                                            {
+                                                "value": "EUR",
+                                                "label": "EUR - Euro (€1,234.56)"
+                                            },
+                                            {
+                                                "value": "USD",
+                                                "label": "USD - US Dollar ($1,234.56)"
+                                            },
+                                            {
+                                                "value": "GBP",
+                                                "label": "GBP - British Pound (£1,234.56)"
+                                            },
+                                            {
+                                                "value": "CHF",
+                                                "label": "CHF - Swiss Franc (CHF 1,234.56)"
+                                            },
+                                            {
+                                                "value": "CZK",
+                                                "label": "CZK - Czech Koruna (CZK 1,234.56)"
+                                            },
+                                            {
+                                                "value": "DKK",
+                                                "label": "DKK - Danish Krone (DKK 1,234.56)"
+                                            }
+                                        ],
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "locale-1",
+                                    "type": "select",
+                                    "name": "locale",
+                                    "theme": "settings",
+                                    "span": "full",
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input-select",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "locale",
+                                        "label": "Zz Locale",
+                                        "type": "select",
+                                        "required": true,
+                                        "name": "locale",
+                                        "options": [
+                                            {
+                                                "value": "de-DE",
+                                                "label": "German (Germany) · 1.234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "de-AT",
+                                                "label": "German (Austria) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "de-CH",
+                                                "label": "German (Switzerland) · 1’234.56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "en-US",
+                                                "label": "English (United States) · 1,234.56 · 12/31/2026"
+                                            },
+                                            {
+                                                "value": "en-GB",
+                                                "label": "English (United Kingdom) · 1,234.56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "en-IE",
+                                                "label": "English (Ireland) · 1,234.56 · 31-12-2026"
+                                            },
+                                            {
+                                                "value": "fr-FR",
+                                                "label": "French (France) · 1 234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "fr-CH",
+                                                "label": "French (Switzerland) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "it-IT",
+                                                "label": "Italian (Italy) · 1.234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "it-CH",
+                                                "label": "Italian (Switzerland) · 1’234.56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "nl-NL",
+                                                "label": "Dutch (Netherlands) · 1.234,56 · 31-12-2026"
+                                            },
+                                            {
+                                                "value": "nl-BE",
+                                                "label": "Dutch (Belgium) · 1.234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "es-ES",
+                                                "label": "Spanish (Spain) · 1.234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "pt-PT",
+                                                "label": "Portuguese (Portugal) · 1 234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "pl-PL",
+                                                "label": "Polish (Poland) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "cs-CZ",
+                                                "label": "Czech (Czechia) · 1 234,56 · 31. 12. 2026"
+                                            },
+                                            {
+                                                "value": "da-DK",
+                                                "label": "Danish (Denmark) · 1.234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "sv-SE",
+                                                "label": "Swedish (Sweden) · 1 234,56 · 2026-12-31"
+                                            },
+                                            {
+                                                "value": "nb-NO",
+                                                "label": "Norwegian Bokmål (Norway) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "fi-FI",
+                                                "label": "Finnish (Finland) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "ro-RO",
+                                                "label": "Romanian (Romania) · 1.234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "bg-BG",
+                                                "label": "Bulgarian (Bulgaria) · 1 234,56 · 31.12.2026"
+                                            }
+                                        ],
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "default_language-2",
+                                    "type": "select",
+                                    "name": "default_language",
+                                    "theme": "settings",
+                                    "span": "full",
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input-select",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "default_language",
+                                        "label": "Zz Language",
+                                        "type": "select",
+                                        "required": true,
+                                        "name": "default_language",
+                                        "options": [
+                                            {
+                                                "value": "en",
+                                                "label": "English"
+                                            }
+                                        ],
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "fields": [
+                    "currency",
+                    "locale",
+                    "default_language"
+                ],
+                "currency": {
+                    "code": "EUR",
+                    "symbol": "€",
+                    "decimal_separator": ".",
+                    "thousands_separator": ",",
+                    "symbol_position": "before"
+                },
+                "language": "en"
+            },
+            "record": {
+                "currency": "EUR",
+                "locale": "en-US",
+                "default_language": "en"
+            },
+            "version": null,
+            "urls": {
+                "save": "/noerd/setup/system-settings",
+                "destroy": null,
+                "index": null,
+                "method": "put"
+            }
+        }
+    }
+}

@@ -1,0 +1,5 @@
+label: Numbered
+gridClasses: 'pt-1 gap-y-1'
+fullWidthRows: true
+numbersRows: true
+buttonClasses: 'h-9 px-4 py-1.5 text-sm rounded-none'

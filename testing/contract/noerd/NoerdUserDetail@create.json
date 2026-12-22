@@ -1,0 +1,576 @@
+{
+    "component": "noerd/NoerdUserDetail",
+    "url": "/noerd/setup/users/create",
+    "props": {
+        "errors": {},
+        "app": {
+            "name": "Laravel",
+            "locale": "en",
+            "branding": {
+                "logo": null,
+                "authBackgroundImage": null,
+                "authBackgroundVideo": null,
+                "authBackgroundVideoType": null
+            },
+            "shortcuts": {
+                "search_focus": {
+                    "shortcut": "s",
+                    "badge": "s"
+                },
+                "new_entry": {
+                    "shortcut": "n",
+                    "badge": "n"
+                },
+                "save": {
+                    "shortcut": "ctrl+enter",
+                    "badge": "Ctrl+↵"
+                },
+                "delete": {
+                    "shortcut": "ctrl+backspace",
+                    "badge": "Ctrl+⌫"
+                }
+            },
+            "theme": {
+                "name": "default",
+                "gridClasses": "pt-4 gap-6",
+                "buttonClasses": null
+            },
+            "currency": {
+                "code": "EUR",
+                "symbol": "€",
+                "decimal_separator": ".",
+                "thousands_separator": ",",
+                "symbol_position": "before"
+            }
+        },
+        "auth": {
+            "user": {
+                "id": 1,
+                "name": "Ada Admin",
+                "email": "ada@example.com",
+                "initials": "AA",
+                "isAdmin": true
+            }
+        },
+        "tenant": {
+            "id": 1,
+            "name": "Contract Tenant"
+        },
+        "shell": {
+            "showSidebar": true,
+            "appBarEnabled": true,
+            "showAppbar": true,
+            "navigationWidth": "17.5rem",
+            "appsWidth": "5rem",
+            "homeApp": "noerd-apps",
+            "selectedApp": "SETUP",
+            "apps": [],
+            "navigation": {
+                "blocks": [
+                    {
+                        "key": "0",
+                        "title": "Administration",
+                        "rawTitle": "Administration",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "noerd.tenants.index",
+                                "title": "Tenants",
+                                "icon": "building",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenants",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.tenant-apps",
+                                "title": "Apps",
+                                "icon": "layout-grid",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenant-apps",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.users.index",
+                                "title": "Users",
+                                "icon": "users",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/users",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.languages.index",
+                                "title": "Languages",
+                                "icon": "languages",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/languages",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.system-settings",
+                                "title": "System Settings",
+                                "icon": "settings",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/system-settings",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    },
+                    {
+                        "key": "1",
+                        "title": "Data Management",
+                        "rawTitle": "Data Management",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "/noerd/setup/collections?collection=countries",
+                                "title": "Countries",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=countries",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "/noerd/setup/collections?collection=zz-places",
+                                "title": "Zz Places",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=zz-places",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    }
+                ],
+                "openSubmenu": null
+            },
+            "user": {
+                "initials": "AA",
+                "isAdmin": true,
+                "profileUrl": "/noerd/profile",
+                "setupUrl": "/noerd/setup"
+            },
+            "tenants": null,
+            "quickMenu": [],
+            "topBar": [],
+            "banners": {
+                "environment": null,
+                "impersonation": null
+            },
+            "urls": {
+                "home": "/noerd/apps",
+                "logout": "/noerd/logout",
+                "state": "/noerd/shell/state",
+                "tenant": "/noerd/tenant"
+            }
+        },
+        "translations": {
+            "Save": "Save"
+        },
+        "screen": "detail",
+        "detail": {
+            "page": {
+                "id": "noerd_user-new",
+                "resource": "noerd_user",
+                "modelId": null,
+                "readOnly": false,
+                "quickCreate": false,
+                "modalPosition": "center",
+                "canSave": true,
+                "canDelete": false,
+                "saveLabel": null,
+                "saveLabels": null,
+                "saveConfirm": null,
+                "deleteLabel": "Remove from tenant",
+                "deleteMessage": "Remove this user from the tenant?",
+                "shortcuts": {
+                    "save": "ctrl+enter"
+                },
+                "poll": null,
+                "theme": "default",
+                "modalTitle": "Zz Account",
+                "description": null,
+                "actions": [],
+                "tools": []
+            },
+            "form": {
+                "tabs": [],
+                "panels": [
+                    {
+                        "number": 1,
+                        "show": null,
+                        "block": {
+                            "title": null,
+                            "description": null,
+                            "theme": "default",
+                            "cols": "12",
+                            "fields": [
+                                {
+                                    "kind": "field",
+                                    "key": "email-0",
+                                    "type": "email",
+                                    "name": "email",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "email",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "email",
+                                        "label": "Zz Email",
+                                        "type": "email",
+                                        "required": true,
+                                        "name": "email",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "name-1",
+                                    "type": "",
+                                    "name": "name",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "name",
+                                        "label": "Zz Name",
+                                        "name": "name",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "locale-2",
+                                    "type": "select",
+                                    "name": "locale",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input-select",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "locale",
+                                        "label": "Zz Language",
+                                        "type": "select",
+                                        "name": "locale",
+                                        "options": [
+                                            {
+                                                "value": "en",
+                                                "label": "English"
+                                            }
+                                        ],
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "format_locale-3",
+                                    "type": "select",
+                                    "name": "format_locale",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input-select",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "format_locale",
+                                        "label": "Zz Locale",
+                                        "type": "select",
+                                        "name": "format_locale",
+                                        "options": [
+                                            {
+                                                "value": "de-DE",
+                                                "label": "German (Germany) · 1.234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "de-AT",
+                                                "label": "German (Austria) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "de-CH",
+                                                "label": "German (Switzerland) · 1’234.56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "en-US",
+                                                "label": "English (United States) · 1,234.56 · 12/31/2026"
+                                            },
+                                            {
+                                                "value": "en-GB",
+                                                "label": "English (United Kingdom) · 1,234.56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "en-IE",
+                                                "label": "English (Ireland) · 1,234.56 · 31-12-2026"
+                                            },
+                                            {
+                                                "value": "fr-FR",
+                                                "label": "French (France) · 1 234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "fr-CH",
+                                                "label": "French (Switzerland) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "it-IT",
+                                                "label": "Italian (Italy) · 1.234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "it-CH",
+                                                "label": "Italian (Switzerland) · 1’234.56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "nl-NL",
+                                                "label": "Dutch (Netherlands) · 1.234,56 · 31-12-2026"
+                                            },
+                                            {
+                                                "value": "nl-BE",
+                                                "label": "Dutch (Belgium) · 1.234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "es-ES",
+                                                "label": "Spanish (Spain) · 1.234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "pt-PT",
+                                                "label": "Portuguese (Portugal) · 1 234,56 · 31/12/2026"
+                                            },
+                                            {
+                                                "value": "pl-PL",
+                                                "label": "Polish (Poland) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "cs-CZ",
+                                                "label": "Czech (Czechia) · 1 234,56 · 31. 12. 2026"
+                                            },
+                                            {
+                                                "value": "da-DK",
+                                                "label": "Danish (Denmark) · 1.234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "sv-SE",
+                                                "label": "Swedish (Sweden) · 1 234,56 · 2026-12-31"
+                                            },
+                                            {
+                                                "value": "nb-NO",
+                                                "label": "Norwegian Bokmål (Norway) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "fi-FI",
+                                                "label": "Finnish (Finland) · 1 234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "ro-RO",
+                                                "label": "Romanian (Romania) · 1.234,56 · 31.12.2026"
+                                            },
+                                            {
+                                                "value": "bg-BG",
+                                                "label": "Bulgarian (Bulgaria) · 1 234,56 · 31.12.2026"
+                                            }
+                                        ],
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "send_password_reset_mail-4",
+                                    "type": "checkbox",
+                                    "name": "send_password_reset_mail",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "checkbox",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "send_password_reset_mail",
+                                        "label": "Zz Invite",
+                                        "type": "checkbox",
+                                        "name": "send_password_reset_mail",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "memberships-5",
+                                    "type": "tenantAccess",
+                                    "name": "memberships",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "tenant-access",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "memberships",
+                                        "label": "Zz Access",
+                                        "type": "tenantAccess",
+                                        "tenants": [
+                                            {
+                                                "id": 1,
+                                                "name": "Contract Tenant"
+                                            }
+                                        ],
+                                        "profileOptions": [
+                                            {
+                                                "value": "ADMIN",
+                                                "label": "Admin"
+                                            },
+                                            {
+                                                "value": "USER",
+                                                "label": "User"
+                                            }
+                                        ],
+                                        "name": "memberships",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "relations": [],
+                "fields": [
+                    "email",
+                    "name",
+                    "locale",
+                    "format_locale",
+                    "send_password_reset_mail",
+                    "memberships"
+                ],
+                "currency": {
+                    "code": "EUR",
+                    "symbol": "€",
+                    "decimal_separator": ".",
+                    "thousands_separator": ",",
+                    "symbol_position": "before"
+                },
+                "language": "en",
+                "watch": []
+            },
+            "record": {
+                "locale": "en",
+                "format_locale": "en-US",
+                "send_password_reset_mail": true,
+                "memberships": {
+                    "1": {
+                        "has_access": false,
+                        "profile": "USER"
+                    }
+                }
+            },
+            "version": null,
+            "urls": {
+                "action": null,
+                "dialog": null,
+                "save": "/noerd/setup/users",
+                "destroy": null,
+                "index": "/noerd/setup/users",
+                "change": null
+            },
+            "answer": null
+        }
+    }
+}

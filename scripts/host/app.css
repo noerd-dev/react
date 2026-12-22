@@ -1,0 +1,5 @@
+@import '@noerd/react/css/layers.css';
+@import 'tailwindcss';
+@import '@noerd/react/css/noerd.css';
+
+@plugin '@tailwindcss/forms';

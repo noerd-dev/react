@@ -1,0 +1,77 @@
+{
+    "type": "spec_task",
+    "plural": "spec_tasks",
+    "label": "spec task",
+    "table": "spec_tasks",
+    "app": "spec",
+    "uri": "/spec-tasks",
+    "columns": {
+        "title": {
+            "type": "string",
+            "length": 20,
+            "nullable": false
+        },
+        "status": {
+            "type": "string",
+            "length": 20,
+            "nullable": true
+        },
+        "amount": {
+            "type": "integer",
+            "nullable": false,
+            "default": 1
+        },
+        "sort": {
+            "type": "integer",
+            "nullable": true
+        },
+        "code": {
+            "type": "string",
+            "length": 20,
+            "nullable": true
+        },
+        "note": {
+            "type": "string",
+            "length": 255,
+            "nullable": true
+        }
+    },
+    "filterable": [
+        "status"
+    ],
+    "people": {
+        "member": "A person of the tenant with every permission.",
+        "reader": "A person of the tenant who may only read.",
+        "guest": "Nobody is signed in."
+    },
+    "seed": [
+        {
+            "title": "Write",
+            "status": "open",
+            "amount": 3,
+            "sort": 1,
+            "code": "A1"
+        },
+        {
+            "title": "Check",
+            "status": "done",
+            "amount": 5,
+            "sort": 2,
+            "code": "A2"
+        },
+        {
+            "title": "Ship",
+            "status": "open",
+            "amount": 4,
+            "sort": 3,
+            "code": "A3"
+        }
+    ],
+    "foreign": {
+        "title": "Of another tenant",
+        "status": "open",
+        "amount": 9,
+        "sort": 1,
+        "code": "B1"
+    }
+}

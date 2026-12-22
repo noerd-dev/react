@@ -1,0 +1,182 @@
+{
+    "component": "noerd/Dialog",
+    "url": "/zz-welcome?name=Ada",
+    "props": {
+        "errors": {},
+        "app": {
+            "name": "Laravel",
+            "locale": "en",
+            "branding": {
+                "logo": null,
+                "authBackgroundImage": null,
+                "authBackgroundVideo": null,
+                "authBackgroundVideoType": null
+            },
+            "shortcuts": {
+                "search_focus": {
+                    "shortcut": "s",
+                    "badge": "s"
+                },
+                "new_entry": {
+                    "shortcut": "n",
+                    "badge": "n"
+                },
+                "save": {
+                    "shortcut": "ctrl+enter",
+                    "badge": "Ctrl+↵"
+                },
+                "delete": {
+                    "shortcut": "ctrl+backspace",
+                    "badge": "Ctrl+⌫"
+                }
+            },
+            "theme": {
+                "name": "default",
+                "gridClasses": "pt-4 gap-6",
+                "buttonClasses": null
+            },
+            "currency": {
+                "code": "EUR",
+                "symbol": "€",
+                "decimal_separator": ".",
+                "thousands_separator": ",",
+                "symbol_position": "before"
+            }
+        },
+        "auth": {
+            "user": {
+                "id": 1,
+                "name": "Ignatius Schiller",
+                "email": "karen.anderson@example.com",
+                "initials": "IS",
+                "isAdmin": false
+            }
+        },
+        "tenant": {
+            "id": 1,
+            "name": "Ruecker Inc"
+        },
+        "shell": {
+            "showSidebar": true,
+            "appBarEnabled": true,
+            "showAppbar": true,
+            "navigationWidth": "17.5rem",
+            "appsWidth": "5rem",
+            "homeApp": "noerd-apps",
+            "selectedApp": "ZZSCREEN",
+            "apps": [],
+            "navigation": null,
+            "user": {
+                "initials": "IS",
+                "isAdmin": false,
+                "profileUrl": "/noerd/profile",
+                "setupUrl": null
+            },
+            "tenants": null,
+            "quickMenu": [],
+            "topBar": [],
+            "banners": {
+                "environment": null,
+                "impersonation": null
+            },
+            "urls": {
+                "home": "/noerd/apps",
+                "logout": "/noerd/logout",
+                "state": "/noerd/shell/state",
+                "tenant": "/noerd/tenant"
+            }
+        },
+        "translations": {
+            "Save": "Save"
+        },
+        "answer": null,
+        "leave": "/noerd/apps",
+        "previous": null,
+        "detail": {
+            "page": {
+                "id": "zz-welcome",
+                "modelId": null,
+                "canSave": true,
+                "canDelete": false,
+                "modalPosition": "center",
+                "saveLabel": null,
+                "saveLabels": null,
+                "saveConfirm": null,
+                "deleteLabel": null,
+                "deleteMessage": "",
+                "shortcuts": {
+                    "save": "ctrl+enter"
+                },
+                "theme": "default",
+                "modalTitle": "Welcome",
+                "description": null,
+                "actions": []
+            },
+            "form": {
+                "tabs": [],
+                "panels": [
+                    {
+                        "number": 1,
+                        "show": null,
+                        "block": {
+                            "title": null,
+                            "description": null,
+                            "theme": "default",
+                            "cols": "12",
+                            "fields": [
+                                {
+                                    "kind": "field",
+                                    "key": "name-0",
+                                    "type": "text",
+                                    "name": "name",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "name",
+                                        "label": "Guest name",
+                                        "type": "text",
+                                        "required": true,
+                                        "name": "name",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "fields": [
+                    "name"
+                ],
+                "currency": {
+                    "code": "EUR",
+                    "symbol": "€",
+                    "decimal_separator": ".",
+                    "thousands_separator": ",",
+                    "symbol_position": "before"
+                },
+                "language": "en"
+            },
+            "record": {
+                "name": "Ada"
+            },
+            "version": null,
+            "urls": {
+                "save": "/zz-welcome?name=Ada",
+                "destroy": null,
+                "index": null
+            }
+        }
+    }
+}

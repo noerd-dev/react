@@ -1,0 +1,129 @@
+[
+    {
+        "name": "a list answers what REST answers",
+        "as": "member",
+        "channel": "mcp",
+        "request": {
+            "tool": "list_spec_tasks",
+            "arguments": {
+                "filters": {
+                    "status": "open"
+                }
+            }
+        },
+        "expect": {
+            "json": {
+                "data.0.title": "Write",
+                "data.1.title": "Ship"
+            },
+            "missing": [
+                "data.0.note"
+            ]
+        }
+    },
+    {
+        "name": "a create runs the rules of the form",
+        "as": "member",
+        "channel": "mcp",
+        "request": {
+            "tool": "create_spec_task",
+            "arguments": {
+                "title": "xxxxxxxxxxxxxxxxxxxxx"
+            }
+        },
+        "expect": {
+            "error": true,
+            "count": 3
+        }
+    },
+    {
+        "name": "a create answers the record",
+        "as": "member",
+        "channel": "mcp",
+        "request": {
+            "tool": "create_spec_task",
+            "arguments": {
+                "title": "New"
+            }
+        },
+        "expect": {
+            "json": {
+                "title": "New",
+                "amount": 1
+            },
+            "stored": {
+                "title": "New"
+            }
+        }
+    },
+    {
+        "name": "a missing permission is an error the client can read",
+        "as": "reader",
+        "channel": "mcp",
+        "request": {
+            "tool": "delete_spec_task",
+            "arguments": {
+                "id": "{1}"
+            }
+        },
+        "expect": {
+            "error": true,
+            "count": 3
+        }
+    },
+    {
+        "name": "a record of another tenant does not exist",
+        "as": "member",
+        "channel": "mcp",
+        "request": {
+            "tool": "get_spec_task",
+            "arguments": {
+                "id": "{foreign}"
+            }
+        },
+        "expect": {
+            "error": true
+        }
+    },
+    {
+        "name": "a dialog of the screen is a tool",
+        "as": "member",
+        "channel": "mcp",
+        "request": {
+            "tool": "finish_spec_tasks",
+            "arguments": {
+                "id": "{1}",
+                "note": "All done"
+            }
+        },
+        "expect": {
+            "stored": {
+                "id": "{1}",
+                "status": "done",
+                "note": "All done"
+            }
+        }
+    },
+    {
+        "name": "a step the domain refuses is an error with its reason",
+        "as": "member",
+        "channel": "mcp",
+        "request": {
+            "tool": "finish_spec_tasks",
+            "arguments": {
+                "id": "{2}",
+                "note": "Again"
+            }
+        },
+        "expect": {
+            "error": true,
+            "json": {
+                "error": "The task is done already."
+            },
+            "stored": {
+                "id": "{2}",
+                "note": null
+            }
+        }
+    }
+]

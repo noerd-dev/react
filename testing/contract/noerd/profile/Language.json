@@ -1,0 +1,199 @@
+{
+    "component": "noerd/profile/Language",
+    "url": "/noerd/profile/language",
+    "props": {
+        "errors": {},
+        "app": {
+            "name": "Laravel",
+            "locale": "en",
+            "branding": {
+                "logo": null,
+                "authBackgroundImage": null,
+                "authBackgroundVideo": null,
+                "authBackgroundVideoType": null
+            },
+            "shortcuts": {
+                "search_focus": {
+                    "shortcut": "s",
+                    "badge": "s"
+                },
+                "new_entry": {
+                    "shortcut": "n",
+                    "badge": "n"
+                },
+                "save": {
+                    "shortcut": "ctrl+enter",
+                    "badge": "Ctrl+↵"
+                },
+                "delete": {
+                    "shortcut": "ctrl+backspace",
+                    "badge": "Ctrl+⌫"
+                }
+            },
+            "theme": {
+                "name": "default",
+                "gridClasses": "pt-4 gap-6",
+                "buttonClasses": null
+            },
+            "currency": {
+                "code": "EUR",
+                "symbol": "€",
+                "decimal_separator": ".",
+                "thousands_separator": ",",
+                "symbol_position": "before"
+            }
+        },
+        "auth": {
+            "user": {
+                "id": 1,
+                "name": "Ada Admin",
+                "email": "ada@example.com",
+                "initials": "AA",
+                "isAdmin": true
+            }
+        },
+        "tenant": {
+            "id": 1,
+            "name": "Contract Tenant"
+        },
+        "shell": {
+            "showSidebar": true,
+            "appBarEnabled": true,
+            "showAppbar": true,
+            "navigationWidth": "17.5rem",
+            "appsWidth": "5rem",
+            "homeApp": "noerd-apps",
+            "selectedApp": "PROFILE",
+            "apps": [],
+            "navigation": null,
+            "user": {
+                "initials": "AA",
+                "isAdmin": true,
+                "profileUrl": "/noerd/profile",
+                "setupUrl": "/noerd/setup"
+            },
+            "tenants": null,
+            "quickMenu": [],
+            "topBar": [],
+            "banners": {
+                "environment": null,
+                "impersonation": null
+            },
+            "urls": {
+                "home": "/noerd/apps",
+                "logout": "/noerd/logout",
+                "state": "/noerd/shell/state",
+                "tenant": "/noerd/tenant"
+            }
+        },
+        "translations": {
+            "Save": "Save"
+        },
+        "language": {
+            "value": "en",
+            "options": [
+                {
+                    "value": "en",
+                    "label": "English"
+                }
+            ]
+        },
+        "locale": {
+            "value": "en-US",
+            "options": [
+                {
+                    "value": "de-DE",
+                    "label": "German (Germany) · 1.234,56 · 31.12.2026"
+                },
+                {
+                    "value": "de-AT",
+                    "label": "German (Austria) · 1 234,56 · 31.12.2026"
+                },
+                {
+                    "value": "de-CH",
+                    "label": "German (Switzerland) · 1’234.56 · 31.12.2026"
+                },
+                {
+                    "value": "en-US",
+                    "label": "English (United States) · 1,234.56 · 12/31/2026"
+                },
+                {
+                    "value": "en-GB",
+                    "label": "English (United Kingdom) · 1,234.56 · 31/12/2026"
+                },
+                {
+                    "value": "en-IE",
+                    "label": "English (Ireland) · 1,234.56 · 31-12-2026"
+                },
+                {
+                    "value": "fr-FR",
+                    "label": "French (France) · 1 234,56 · 31/12/2026"
+                },
+                {
+                    "value": "fr-CH",
+                    "label": "French (Switzerland) · 1 234,56 · 31.12.2026"
+                },
+                {
+                    "value": "it-IT",
+                    "label": "Italian (Italy) · 1.234,56 · 31/12/2026"
+                },
+                {
+                    "value": "it-CH",
+                    "label": "Italian (Switzerland) · 1’234.56 · 31.12.2026"
+                },
+                {
+                    "value": "nl-NL",
+                    "label": "Dutch (Netherlands) · 1.234,56 · 31-12-2026"
+                },
+                {
+                    "value": "nl-BE",
+                    "label": "Dutch (Belgium) · 1.234,56 · 31/12/2026"
+                },
+                {
+                    "value": "es-ES",
+                    "label": "Spanish (Spain) · 1.234,56 · 31/12/2026"
+                },
+                {
+                    "value": "pt-PT",
+                    "label": "Portuguese (Portugal) · 1 234,56 · 31/12/2026"
+                },
+                {
+                    "value": "pl-PL",
+                    "label": "Polish (Poland) · 1 234,56 · 31.12.2026"
+                },
+                {
+                    "value": "cs-CZ",
+                    "label": "Czech (Czechia) · 1 234,56 · 31. 12. 2026"
+                },
+                {
+                    "value": "da-DK",
+                    "label": "Danish (Denmark) · 1.234,56 · 31.12.2026"
+                },
+                {
+                    "value": "sv-SE",
+                    "label": "Swedish (Sweden) · 1 234,56 · 2026-12-31"
+                },
+                {
+                    "value": "nb-NO",
+                    "label": "Norwegian Bokmål (Norway) · 1 234,56 · 31.12.2026"
+                },
+                {
+                    "value": "fi-FI",
+                    "label": "Finnish (Finland) · 1 234,56 · 31.12.2026"
+                },
+                {
+                    "value": "ro-RO",
+                    "label": "Romanian (Romania) · 1.234,56 · 31.12.2026"
+                },
+                {
+                    "value": "bg-BG",
+                    "label": "Bulgarian (Bulgaria) · 1 234,56 · 31.12.2026"
+                }
+            ]
+        },
+        "urls": {
+            "language": "/noerd/profile/language",
+            "locale": "/noerd/profile/locale"
+        }
+    }
+}

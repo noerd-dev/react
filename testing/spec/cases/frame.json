@@ -1,0 +1,280 @@
+[
+    {
+        "name": "a write in a frame answers where it leads and what to say",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "POST",
+            "path": "/spec-tasks",
+            "body": {
+                "record": {
+                    "title": "New",
+                    "amount": 2
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 200,
+            "json": {
+                "redirect": "/spec-tasks/{new}/edit"
+            },
+            "has": [
+                "flash.message"
+            ],
+            "stored": {
+                "title": "New",
+                "amount": 2
+            }
+        }
+    },
+    {
+        "name": "a refused value names its field and stores nothing",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "POST",
+            "path": "/spec-tasks",
+            "body": {
+                "record": {
+                    "title": ""
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 422,
+            "has": [
+                "errors.title"
+            ],
+            "count": 3
+        }
+    },
+    {
+        "name": "an update changes only what was sent",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "PUT",
+            "path": "/spec-tasks/{1}",
+            "body": {
+                "record": {
+                    "title": "Written"
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 200,
+            "stored": {
+                "id": "{1}",
+                "title": "Written",
+                "status": "open",
+                "amount": 3,
+                "code": "A1"
+            }
+        }
+    },
+    {
+        "name": "a record somebody else changed meanwhile is a conflict",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "PUT",
+            "path": "/spec-tasks/{1}",
+            "body": {
+                "record": {
+                    "title": "Late"
+                },
+                "version": "2001-01-01T00:00:00+00:00"
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 409,
+            "json": {
+                "conflict": true
+            },
+            "has": [
+                "message"
+            ],
+            "stored": {
+                "id": "{1}",
+                "title": "Write"
+            }
+        }
+    },
+    {
+        "name": "a missing permission stores nothing",
+        "as": "reader",
+        "channel": "screen",
+        "request": {
+            "method": "PUT",
+            "path": "/spec-tasks/{1}",
+            "body": {
+                "record": {
+                    "title": "No"
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 403,
+            "stored": {
+                "id": "{1}",
+                "title": "Write"
+            }
+        }
+    },
+    {
+        "name": "an ended session keeps the page: 401, no redirect",
+        "as": "guest",
+        "channel": "screen",
+        "request": {
+            "method": "PUT",
+            "path": "/spec-tasks/{1}",
+            "body": {
+                "record": {
+                    "title": "No"
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 401
+        }
+    },
+    {
+        "name": "the ticked rows are deleted at once",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "POST",
+            "path": "/spec-tasks/bulk/delete_selected",
+            "body": {
+                "ids": [
+                    "{1}",
+                    "{2}"
+                ]
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 200,
+            "count": 1
+        }
+    },
+    {
+        "name": "rows moved by hand keep their new order",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "POST",
+            "path": "/spec-tasks/reorder",
+            "body": {
+                "ids": [
+                    "{3}",
+                    "{1}",
+                    "{2}"
+                ]
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 200,
+            "stored": {
+                "id": "{3}",
+                "sort": 1
+            }
+        }
+    },
+    {
+        "name": "a dialog runs on the ticked rows",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "POST",
+            "path": "/spec-tasks/dialogs/finish_spec_tasks",
+            "body": {
+                "ids": [
+                    "{1}"
+                ],
+                "record": {
+                    "note": "All done"
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 200,
+            "json": {
+                "flash.message": "The tasks were finished.",
+                "close": true
+            },
+            "stored": {
+                "id": "{1}",
+                "status": "done",
+                "note": "All done"
+            }
+        }
+    },
+    {
+        "name": "a dialog names the field it still needs and changes nothing",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "POST",
+            "path": "/spec-tasks/dialogs/finish_spec_tasks",
+            "body": {
+                "ids": [
+                    "{1}"
+                ],
+                "record": {
+                    "note": ""
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 422,
+            "stored": {
+                "id": "{1}",
+                "status": "open"
+            }
+        }
+    },
+    {
+        "name": "a step the domain refuses says why and changes nothing",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "POST",
+            "path": "/spec-tasks/dialogs/finish_spec_tasks",
+            "body": {
+                "ids": [
+                    "{2}"
+                ],
+                "record": {
+                    "note": "Again"
+                }
+            },
+            "frame": "modal"
+        },
+        "expect": {
+            "status": 422,
+            "json": {
+                "message": "The task is done already.",
+                "conflict": false
+            },
+            "missing": [
+                "errors",
+                "redirect"
+            ],
+            "stored": {
+                "id": "{2}",
+                "status": "done",
+                "note": null
+            }
+        }
+    }
+]

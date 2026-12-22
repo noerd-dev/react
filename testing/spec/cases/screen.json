@@ -1,0 +1,124 @@
+[
+    {
+        "name": "a list names its columns, rows and figures",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "GET",
+            "path": "/spec-tasks"
+        },
+        "expect": {
+            "status": 200,
+            "component": "spec/SpecTasksList",
+            "props": {
+                "screen": "list",
+                "list.title": "Tasks",
+                "list.rows.0.cells.0.text": "Write",
+                "list.rows.0.cells.1.color": null,
+                "list.rows.0.link.modal": true,
+                "list.summary.2.text": "12",
+                "list.pagination.total": 3,
+                "list.columns.0.edit.kind": "text",
+                "list.reorderUrl": "/spec-tasks/reorder"
+            }
+        }
+    },
+    {
+        "name": "the search, a filter and the sorting are the address",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "GET",
+            "path": "/spec-tasks?filter[status]=open&sort=title&direction=desc"
+        },
+        "expect": {
+            "status": 200,
+            "props": {
+                "list.pagination.total": 2,
+                "list.rows.0.cells.0.text": "Write",
+                "list.rows.1.cells.0.text": "Ship",
+                "list.sortField": "title",
+                "list.sortAsc": false,
+                "list.reorderUrl": null
+            }
+        }
+    },
+    {
+        "name": "a view groups the rows with the figures of the whole group",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "GET",
+            "path": "/spec-tasks?view=grouped&per_page=1"
+        },
+        "expect": {
+            "status": 200,
+            "props": {
+                "list.header.views.1.active": true,
+                "list.rows.0.cells.0.text": "Ship",
+                "list.rows.0.group": "open",
+                "list.groups.0.count": 2,
+                "list.groups.0.summary.1.text": "7"
+            }
+        }
+    },
+    {
+        "name": "the form of a new record starts with the defaults of the YAML",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "GET",
+            "path": "/spec-tasks/create"
+        },
+        "expect": {
+            "status": 200,
+            "component": "spec/SpecTaskDetail",
+            "props": {
+                "detail.record.amount": 1,
+                "detail.urls.save": "/spec-tasks"
+            }
+        }
+    },
+    {
+        "name": "the form of a record shows its values",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "GET",
+            "path": "/spec-tasks/{1}/edit"
+        },
+        "expect": {
+            "status": 200,
+            "props": {
+                "screen": "detail",
+                "detail.record.title": "Write",
+                "detail.record.code": "A1",
+                "detail.urls.save": "/spec-tasks/{1}"
+            }
+        }
+    },
+    {
+        "name": "a record of another tenant does not exist",
+        "as": "member",
+        "channel": "screen",
+        "request": {
+            "method": "GET",
+            "path": "/spec-tasks/{foreign}/edit"
+        },
+        "expect": {
+            "status": 404
+        }
+    },
+    {
+        "name": "a guest is sent to the sign-in",
+        "as": "guest",
+        "channel": "screen",
+        "request": {
+            "method": "GET",
+            "path": "/spec-tasks"
+        },
+        "expect": {
+            "status": 302
+        }
+    }
+]

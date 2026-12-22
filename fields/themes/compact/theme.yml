@@ -1,0 +1,5 @@
+label: Compact
+gridClasses: 'pt-1 gap-x-6 gap-y-1.5'
+fullWidthRows: false
+numbersRows: false
+buttonClasses: 'h-7 px-2.5 py-1 text-xs'

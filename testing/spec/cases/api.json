@@ -1,0 +1,217 @@
+[
+    {
+        "name": "a list answers the columns of its YAML",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "GET",
+            "path": "/api/resources/spec_tasks"
+        },
+        "expect": {
+            "status": 200,
+            "json": {
+                "data.0.title": "Write",
+                "data.0.amount": 3
+            },
+            "has": [
+                "data.0.id",
+                "meta.total"
+            ],
+            "missing": [
+                "data.0.note",
+                "data.0.code"
+            ]
+        }
+    },
+    {
+        "name": "a view gives every channel the same order",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "GET",
+            "path": "/api/resources/spec_tasks?view=grouped&sort=title&direction=asc"
+        },
+        "expect": {
+            "status": 200,
+            "json": {
+                "data.0.title": "Ship",
+                "data.1.title": "Write",
+                "data.2.title": "Check"
+            }
+        }
+    },
+    {
+        "name": "a record answers the fields of its form",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "GET",
+            "path": "/api/resources/spec_tasks/{1}"
+        },
+        "expect": {
+            "status": 200,
+            "json": {
+                "data.title": "Write",
+                "data.code": "A1"
+            },
+            "has": [
+                "data.version"
+            ],
+            "missing": [
+                "data.note"
+            ]
+        }
+    },
+    {
+        "name": "a create answers the record",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "POST",
+            "path": "/api/resources/spec_tasks",
+            "body": {
+                "title": "New"
+            }
+        },
+        "expect": {
+            "status": 201,
+            "json": {
+                "data.title": "New",
+                "data.amount": 1
+            },
+            "stored": {
+                "title": "New"
+            }
+        }
+    },
+    {
+        "name": "the rules of the form hold",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "POST",
+            "path": "/api/resources/spec_tasks",
+            "body": {
+                "amount": -1
+            }
+        },
+        "expect": {
+            "status": 422,
+            "has": [
+                "errors.title",
+                "errors.amount"
+            ],
+            "count": 3
+        }
+    },
+    {
+        "name": "a read-only value is refused",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "PATCH",
+            "path": "/api/resources/spec_tasks/{1}",
+            "body": {
+                "code": "Z9"
+            }
+        },
+        "expect": {
+            "status": 422,
+            "has": [
+                "errors.code"
+            ],
+            "stored": {
+                "id": "{1}",
+                "code": "A1"
+            }
+        }
+    },
+    {
+        "name": "a field no form shows is not taken",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "PATCH",
+            "path": "/api/resources/spec_tasks/{1}",
+            "body": {
+                "title": "Write",
+                "note": "hidden"
+            }
+        },
+        "expect": {
+            "stored": {
+                "id": "{1}",
+                "note": null
+            }
+        }
+    },
+    {
+        "name": "a record of another tenant does not exist",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "DELETE",
+            "path": "/api/resources/spec_tasks/{foreign}"
+        },
+        "expect": {
+            "status": 404
+        }
+    },
+    {
+        "name": "a missing permission is a 403",
+        "as": "reader",
+        "channel": "api",
+        "request": {
+            "method": "DELETE",
+            "path": "/api/resources/spec_tasks/{1}"
+        },
+        "expect": {
+            "status": 403,
+            "count": 3
+        }
+    },
+    {
+        "name": "a delete answers nothing",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "DELETE",
+            "path": "/api/resources/spec_tasks/{1}"
+        },
+        "expect": {
+            "status": 204,
+            "count": 2
+        }
+    },
+    {
+        "name": "without a person there is no answer",
+        "as": "guest",
+        "channel": "api",
+        "request": {
+            "method": "GET",
+            "path": "/api/resources/spec_tasks"
+        },
+        "expect": {
+            "status": 401
+        }
+    },
+    {
+        "name": "a step does not exist over REST",
+        "as": "member",
+        "channel": "api",
+        "request": {
+            "method": "POST",
+            "path": "/api/resources/spec_tasks/{1}/dialogs/finish_spec_tasks",
+            "body": {
+                "note": "Again"
+            }
+        },
+        "expect": {
+            "status": 404,
+            "stored": {
+                "id": "{1}",
+                "note": null
+            }
+        }
+    }
+]

@@ -1,0 +1,33 @@
+title: Task
+access: members
+channels:
+  - screen
+  - api
+  - mcp
+fields:
+  - field: title
+    label: Title
+    type: text
+    required: true
+    max: 20
+  - field: status
+    label: Status
+    type: select
+    options:
+      - value: open
+        label: Open
+      - value: done
+        label: Done
+  - field: amount
+    label: Amount
+    type: number
+    format: integer
+    min: 0
+    default: 1
+  - field: sort
+    type: number
+    show: false
+  - field: code
+    label: Code
+    type: text
+    readOnly: true

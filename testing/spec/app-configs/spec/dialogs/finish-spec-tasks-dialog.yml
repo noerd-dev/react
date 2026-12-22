@@ -1,0 +1,11 @@
+title: Finish tasks
+saveLabel: Finish
+channels:
+  - screen
+  - mcp
+fields:
+  - field: note
+    label: Note
+    type: text
+    required: true
+    max: 20

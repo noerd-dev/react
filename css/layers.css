@@ -1,0 +1,13 @@
+/**
+ * The cascade layer of the behaviour library (@ui-sdk/core) the package's UI
+ * components are built on.
+ *
+ * Must be the FIRST import of the host's stylesheet, before
+ * `@import 'tailwindcss';`: it declares the `ui-sdk` layer ahead of every
+ * other layer, so Tailwind and the host's own styles always win over it.
+ *
+ * It lives here rather than in the host because @ui-sdk/core is a dependency
+ * of this package: a host that links the package (`file:../noerd-react`)
+ * cannot resolve `@ui-sdk/core` from its own stylesheet.
+ */
+@import '@ui-sdk/core/layer.css';

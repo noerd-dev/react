@@ -1,0 +1,427 @@
+{
+    "component": "noerd/NoerdUserDetail",
+    "url": "/noerd/setup/users/2/edit",
+    "props": {
+        "errors": {},
+        "app": {
+            "name": "Laravel",
+            "locale": "en",
+            "branding": {
+                "logo": null,
+                "authBackgroundImage": null,
+                "authBackgroundVideo": null,
+                "authBackgroundVideoType": null
+            },
+            "shortcuts": {
+                "search_focus": {
+                    "shortcut": "s",
+                    "badge": "s"
+                },
+                "new_entry": {
+                    "shortcut": "n",
+                    "badge": "n"
+                },
+                "save": {
+                    "shortcut": "ctrl+enter",
+                    "badge": "Ctrl+↵"
+                },
+                "delete": {
+                    "shortcut": "ctrl+backspace",
+                    "badge": "Ctrl+⌫"
+                }
+            },
+            "theme": {
+                "name": "default",
+                "gridClasses": "pt-4 gap-6",
+                "buttonClasses": null
+            },
+            "currency": {
+                "code": "EUR",
+                "symbol": "€",
+                "decimal_separator": ".",
+                "thousands_separator": ",",
+                "symbol_position": "before"
+            }
+        },
+        "auth": {
+            "user": {
+                "id": 1,
+                "name": "Ada Admin",
+                "email": "ada@example.com",
+                "initials": "AA",
+                "isAdmin": true
+            }
+        },
+        "tenant": {
+            "id": 1,
+            "name": "Contract Tenant"
+        },
+        "shell": {
+            "showSidebar": true,
+            "appBarEnabled": true,
+            "showAppbar": true,
+            "navigationWidth": "17.5rem",
+            "appsWidth": "5rem",
+            "homeApp": "noerd-apps",
+            "selectedApp": "SETUP",
+            "apps": [],
+            "navigation": {
+                "blocks": [
+                    {
+                        "key": "0",
+                        "title": "Administration",
+                        "rawTitle": "Administration",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "noerd.tenants.index",
+                                "title": "Tenants",
+                                "icon": "building",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenants",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.tenant-apps",
+                                "title": "Apps",
+                                "icon": "layout-grid",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/tenant-apps",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.users.index",
+                                "title": "Users",
+                                "icon": "users",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/users",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.languages.index",
+                                "title": "Languages",
+                                "icon": "languages",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/languages",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "noerd.system-settings",
+                                "title": "System Settings",
+                                "icon": "settings",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/system-settings",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    },
+                    {
+                        "key": "1",
+                        "title": "Data Management",
+                        "rawTitle": "Data Management",
+                        "icon": null,
+                        "style": "list",
+                        "isSubmenu": false,
+                        "expanded": true,
+                        "entries": [
+                            {
+                                "key": "/noerd/setup/collections?collection=countries",
+                                "title": "Countries",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=countries",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            },
+                            {
+                                "key": "/noerd/setup/collections?collection=zz-places",
+                                "title": "Zz Places",
+                                "icon": "archive",
+                                "external": false,
+                                "isActive": false,
+                                "link": {
+                                    "url": "/noerd/setup/collections?collection=zz-places",
+                                    "modal": false,
+                                    "newTab": false
+                                },
+                                "create": null,
+                                "count": null
+                            }
+                        ],
+                        "entry": null
+                    }
+                ],
+                "openSubmenu": null
+            },
+            "user": {
+                "initials": "AA",
+                "isAdmin": true,
+                "profileUrl": "/noerd/profile",
+                "setupUrl": "/noerd/setup"
+            },
+            "tenants": null,
+            "quickMenu": [],
+            "topBar": [],
+            "banners": {
+                "environment": null,
+                "impersonation": null
+            },
+            "urls": {
+                "home": "/noerd/apps",
+                "logout": "/noerd/logout",
+                "state": "/noerd/shell/state",
+                "tenant": "/noerd/tenant"
+            }
+        },
+        "translations": {
+            "Save": "Save"
+        },
+        "screen": "detail",
+        "detail": {
+            "page": {
+                "id": "noerd_user-2",
+                "resource": "noerd_user",
+                "modelId": "2",
+                "readOnly": false,
+                "quickCreate": false,
+                "modalPosition": "center",
+                "canSave": true,
+                "canDelete": true,
+                "saveLabel": null,
+                "saveLabels": null,
+                "saveConfirm": null,
+                "deleteLabel": "Remove from tenant",
+                "deleteMessage": "Remove this user from the tenant?",
+                "shortcuts": {
+                    "save": "ctrl+enter",
+                    "delete": "ctrl+backspace"
+                },
+                "poll": null,
+                "theme": "default",
+                "modalTitle": "Zz Account",
+                "description": null,
+                "actions": [
+                    {
+                        "label": "Zz Password",
+                        "icon": null,
+                        "show": null,
+                        "link": {
+                            "url": "/noerd/setup/users/2/password",
+                            "modal": true,
+                            "newTab": false
+                        },
+                        "url": null,
+                        "confirm": null,
+                        "destructive": false,
+                        "unavailable": null
+                    },
+                    {
+                        "label": "Zz Delete",
+                        "icon": null,
+                        "show": null,
+                        "link": {
+                            "url": "/noerd/setup/users/2/delete-account",
+                            "modal": true,
+                            "newTab": false
+                        },
+                        "url": null,
+                        "confirm": null,
+                        "destructive": false,
+                        "unavailable": null
+                    }
+                ],
+                "tools": []
+            },
+            "form": {
+                "tabs": [],
+                "panels": [
+                    {
+                        "number": 1,
+                        "show": null,
+                        "block": {
+                            "title": null,
+                            "description": null,
+                            "theme": "default",
+                            "cols": "12",
+                            "fields": [
+                                {
+                                    "kind": "field",
+                                    "key": "email-0",
+                                    "type": "email",
+                                    "name": "email",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "email",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "email",
+                                        "label": "Zz Email",
+                                        "type": "email",
+                                        "required": true,
+                                        "name": "email",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "name-1",
+                                    "type": "",
+                                    "name": "name",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "input",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "name",
+                                        "label": "Zz Name",
+                                        "name": "name",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                },
+                                {
+                                    "kind": "field",
+                                    "key": "memberships-2",
+                                    "type": "tenantAccess",
+                                    "name": "memberships",
+                                    "theme": "default",
+                                    "span": 3,
+                                    "highlighted": false,
+                                    "show": null,
+                                    "context": {
+                                        "helpText": null,
+                                        "translatable": false,
+                                        "highlighted": false
+                                    },
+                                    "element": "tenant-access",
+                                    "module": "noerd",
+                                    "field": {
+                                        "field": "memberships",
+                                        "label": "Zz Access",
+                                        "type": "tenantAccess",
+                                        "tenants": [
+                                            {
+                                                "id": 1,
+                                                "name": "Contract Tenant"
+                                            }
+                                        ],
+                                        "profileOptions": [
+                                            {
+                                                "value": "ADMIN",
+                                                "label": "Admin"
+                                            },
+                                            {
+                                                "value": "USER",
+                                                "label": "User"
+                                            }
+                                        ],
+                                        "name": "memberships",
+                                        "resolved": {
+                                            "step": null
+                                        }
+                                    },
+                                    "extra": {}
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "relations": [],
+                "fields": [
+                    "email",
+                    "name",
+                    "memberships"
+                ],
+                "currency": {
+                    "code": "EUR",
+                    "symbol": "€",
+                    "decimal_separator": ".",
+                    "thousands_separator": ",",
+                    "symbol_position": "before"
+                },
+                "language": "en",
+                "watch": []
+            },
+            "record": {
+                "id": 2,
+                "email": "bob@example.com",
+                "name": "Bob User",
+                "memberships": {
+                    "1": {
+                        "has_access": true,
+                        "profile": "USER"
+                    }
+                },
+                "version": "bc9370aeaca59f601d908f070ff42c84"
+            },
+            "version": "bc9370aeaca59f601d908f070ff42c84",
+            "urls": {
+                "action": "/noerd/setup/users/2/actions/:action",
+                "dialog": "/noerd/setup/users/2/dialogs/:dialog",
+                "save": "/noerd/setup/users/2",
+                "destroy": "/noerd/setup/users/2",
+                "index": "/noerd/setup/users",
+                "change": null
+            },
+            "answer": null
+        }
+    }
+}

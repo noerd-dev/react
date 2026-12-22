@@ -1,0 +1,4 @@
+label: Default
+gridClasses: 'pt-4 gap-6'
+fullWidthRows: false
+numbersRows: false

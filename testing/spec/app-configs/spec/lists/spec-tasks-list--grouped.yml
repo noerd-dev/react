@@ -1,0 +1,22 @@
+title: Tasks by status
+channels:
+  - screen
+  - api
+  - mcp
+groupBy:
+  field: status
+  direction: desc
+  sum:
+    - amount
+defaultSort:
+  field: title
+  direction: asc
+columns:
+  - field: title
+    label: Title
+  - field: status
+    label: Status
+    show: false
+  - field: amount
+    label: Amount
+    type: number

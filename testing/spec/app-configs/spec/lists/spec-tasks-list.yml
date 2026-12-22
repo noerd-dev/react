@@ -1,0 +1,48 @@
+title: Tasks
+about: Tasks of the specification.
+access: members
+channels:
+  - screen
+  - api
+  - mcp
+actions:
+  - label: New Task
+    route: spec-tasks.create
+    in: modal
+searchableColumns:
+  - title
+defaultSort:
+  field: sort
+  direction: asc
+reorder: sort
+columns:
+  - field: title
+    label: Title
+    editable: true
+  - field: status
+    label: Status
+    type: badge
+    options:
+      - value: open
+        label: Open
+      - value: done
+        label: Done
+  - field: amount
+    label: Amount
+    type: number
+filters:
+  - field: status
+    label: Status
+    options:
+      - value: open
+        label: Open
+      - value: done
+        label: Done
+summary:
+  label: Total
+  sum:
+    - amount
+bulkActions:
+  - label: Finish
+    dialog: finish_spec_tasks
+enableBulkDelete: true
