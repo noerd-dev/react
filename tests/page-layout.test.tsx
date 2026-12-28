@@ -52,7 +52,7 @@ describe('the frame of a page', () => {
 
         expect(heads).toEqual(['Items'])
         expect(view.container.querySelector('[data-noerd-page]')!.className).toContain('h-[calc(')
-        expect(view.container.querySelector('p')!.parentElement?.className).toContain('overflow-y-auto')
+        expect([...view.container.querySelector('p')!.parentElement!.classList]).toEqual(expect.arrayContaining(['relative', 'overflow-y-auto']))
     })
 
     it.each([

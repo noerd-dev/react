@@ -69,7 +69,8 @@ export default function PageLayout({
     }
 
     const showsHeader = !(isEmbedded && bareEmbed)
-    const bodyClasses = isEmbedded && bareEmbed ? '' : cx(bodyClass, '[--noerd-page-inset:1.5rem]', { 'min-h-0 flex-1 overflow-y-auto': !isEmbedded && (isModal || height !== 'auto') })
+    // relative: the body clips the absolute texts for screen readers in it, which would lengthen the document otherwise.
+    const bodyClasses = isEmbedded && bareEmbed ? '' : cx(bodyClass, '[--noerd-page-inset:1.5rem]', { 'relative min-h-0 flex-1 overflow-y-auto': !isEmbedded && (isModal || height !== 'auto') })
     const footerClass = isEmbedded && bareEmbed ? 'mt-6 flex w-full' : 'z-50 flex w-full border-t border-gray-300 px-8 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]'
     const showsFooter = footer !== undefined && footer !== null && footer !== false && hasFooter
 
