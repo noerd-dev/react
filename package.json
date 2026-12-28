@@ -1,6 +1,6 @@
 {
     "name": "@noerd/react",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "The React frontend of noerd/framework: Inertia pages, the shell, lists, forms, fields and modals.",
     "keywords": [
         "noerd",

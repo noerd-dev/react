@@ -60,3 +60,28 @@ test('the sorting and a filter come back with the list, the search does not, and
     await expect.poll(() => tasks.titles()).toEqual(['Write', 'Check', 'Ship'])
     expect(new URL(page.url()).search).toBe('')
 })
+
+test('a long list scrolls inside the page, which hidden texts of its rows never make longer', async ({ page, tasks }) => {
+    await page.setViewportSize({ width: 1280, height: 260 })
+    await tasks.open()
+    await expect(tasks.rows).toHaveCount(3)
+
+    // What a yes/no column writes for a screen reader, in the last row.
+    await tasks.rows
+        .last()
+        .getByRole('cell')
+        .last()
+        .evaluate((cell) => {
+            const text = document.createElement('span')
+            text.className = 'sr-only'
+            text.textContent = 'Yes'
+            cell.append(text)
+        })
+
+    const heights = await page.locator('[data-noerd-page] [data-row-count]').evaluate((rows) => ({
+        list: rows.parentElement!.scrollHeight - rows.parentElement!.clientHeight,
+        page: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+    }))
+    expect(heights.list).toBeGreaterThan(0)
+    expect(heights.page).toBe(0)
+})
